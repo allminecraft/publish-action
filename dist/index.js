@@ -36436,7 +36436,7 @@ var require_polyfill = __commonJS({
     var {
       dirname: dirname3,
       isAbsolute,
-      join: join2,
+      join: join3,
       parse: parse4,
       resolve,
       sep: sep6,
@@ -36693,8 +36693,8 @@ var require_polyfill = __commonJS({
       const dir = await readdir2(src);
       for (let i = 0; i < dir.length; i++) {
         const item = dir[i];
-        const srcItem = join2(src, item);
-        const destItem = join2(dest, item);
+        const srcItem = join3(src, item);
+        const destItem = join3(dest, item);
         const { destStat } = await checkPaths(srcItem, destItem, opts);
         await startCopy(destStat, srcItem, destItem, opts);
       }
@@ -36767,7 +36767,7 @@ var require_cp = __commonJS({
 // ../../node_modules/.pnpm/@npmcli+fs@4.0.0/node_modules/@npmcli/fs/lib/with-temp-dir.js
 var require_with_temp_dir = __commonJS({
   "../../node_modules/.pnpm/@npmcli+fs@4.0.0/node_modules/@npmcli/fs/lib/with-temp-dir.js"(exports2, module2) {
-    var { join: join2, sep: sep6 } = require("path");
+    var { join: join3, sep: sep6 } = require("path");
     var getOptions2 = require_get_options();
     var { mkdir: mkdir2, mkdtemp, rm: rm2 } = require("fs/promises");
     var withTempDir = async (root, fn, opts) => {
@@ -36775,7 +36775,7 @@ var require_with_temp_dir = __commonJS({
         copy: ["tmpPrefix"]
       });
       await mkdir2(root, { recursive: true });
-      const target = await mkdtemp(join2(`${root}${sep6}`, options.tmpPrefix || ""));
+      const target = await mkdtemp(join3(`${root}${sep6}`, options.tmpPrefix || ""));
       let err;
       let result;
       try {
@@ -36800,13 +36800,13 @@ var require_with_temp_dir = __commonJS({
 var require_readdir_scoped = __commonJS({
   "../../node_modules/.pnpm/@npmcli+fs@4.0.0/node_modules/@npmcli/fs/lib/readdir-scoped.js"(exports2, module2) {
     var { readdir: readdir2 } = require("fs/promises");
-    var { join: join2 } = require("path");
+    var { join: join3 } = require("path");
     var readdirScoped = async (dir) => {
       const results = [];
       for (const item of await readdir2(dir)) {
         if (item.startsWith("@")) {
-          for (const scopedItem of await readdir2(join2(dir, item))) {
-            results.push(join2(item, scopedItem));
+          for (const scopedItem of await readdir2(join3(dir, item))) {
+            results.push(join3(item, scopedItem));
           }
         } else {
           results.push(item);
@@ -36821,7 +36821,7 @@ var require_readdir_scoped = __commonJS({
 // ../../node_modules/.pnpm/@npmcli+fs@4.0.0/node_modules/@npmcli/fs/lib/move-file.js
 var require_move_file = __commonJS({
   "../../node_modules/.pnpm/@npmcli+fs@4.0.0/node_modules/@npmcli/fs/lib/move-file.js"(exports2, module2) {
-    var { dirname: dirname3, join: join2, resolve, relative, isAbsolute } = require("path");
+    var { dirname: dirname3, join: join3, resolve, relative, isAbsolute } = require("path");
     var fs4 = require("fs/promises");
     var pathExists = async (path6) => {
       try {
@@ -36851,7 +36851,7 @@ var require_move_file = __commonJS({
           if (sourceStat.isDirectory()) {
             const files = await fs4.readdir(source);
             await Promise.all(files.map(
-              (file) => moveFile(join2(source, file), join2(destination, file), options, false, symlinks)
+              (file) => moveFile(join3(source, file), join3(destination, file), options, false, symlinks)
             ));
           } else if (sourceStat.isSymbolicLink()) {
             symlinks.push({ source, destination });
@@ -37366,7 +37366,7 @@ var require_entry_index = __commonJS({
     var {
       appendFile: appendFile2,
       mkdir: mkdir2,
-      readFile,
+      readFile: readFile2,
       readdir: readdir2,
       rm: rm2,
       writeFile: writeFile2
@@ -37549,7 +37549,7 @@ ${hashEntry(stringified)}	${stringified}`);
     }
     module2.exports.bucketEntries = bucketEntries;
     async function bucketEntries(bucket, filter2) {
-      const data = await readFile(bucket, "utf8");
+      const data = await readFile2(bucket, "utf8");
       return _bucketEntries(data, filter2);
     }
     function _bucketEntries(data) {
@@ -44882,7 +44882,7 @@ var require_verify = __commonJS({
     "use strict";
     var {
       mkdir: mkdir2,
-      readFile,
+      readFile: readFile2,
       rm: rm2,
       stat: stat4,
       truncate,
@@ -45099,7 +45099,7 @@ var require_verify = __commonJS({
     }
     module2.exports.lastRun = lastRun;
     async function lastRun(cache) {
-      const data = await readFile(path6.join(cache, "_lastverified"), { encoding: "utf8" });
+      const data = await readFile2(path6.join(cache, "_lastverified"), { encoding: "utf8" });
       return /* @__PURE__ */ new Date(+data);
     }
   }
@@ -53611,9 +53611,12 @@ var require_dist9 = __commonJS({
 // src/main.ts
 var main_exports = {};
 __export(main_exports, {
+  DOCUMENTED_CODES: () => DOCUMENTED_CODES,
   run: () => run
 });
 module.exports = __toCommonJS(main_exports);
+var import_promises3 = require("node:fs/promises");
+var import_node_path2 = require("node:path");
 
 // ../../node_modules/.pnpm/@actions+github@9.1.1/node_modules/@actions/github/lib/context.js
 var import_fs = require("fs");
@@ -63437,7 +63440,8 @@ function create(patterns, options) {
 }
 
 // src/files.ts
-var MAX_FILES = 3;
+var MAX_FILES = 30;
+var CONFIG_FILE_NAME = "allminecraft.json";
 async function sha256Of(path6) {
   const hash = (0, import_node_crypto6.createHash)("sha256");
   for await (const chunk of (0, import_node_fs2.createReadStream)(path6)) hash.update(chunk);
@@ -63445,7 +63449,7 @@ async function sha256Of(path6) {
 }
 async function resolveFiles(pattern) {
   const found = await (await create(pattern, { matchDirectories: false })).glob();
-  const matches = [...found].sort((a, b) => {
+  const matches = [...found].filter((path6) => (0, import_node_path.basename)(path6).toLowerCase() !== CONFIG_FILE_NAME).sort((a, b) => {
     const [nameA, nameB] = [(0, import_node_path.basename)(a), (0, import_node_path.basename)(b)];
     return nameA.length - nameB.length || (nameA < nameB ? -1 : nameA > nameB ? 1 : 0);
   });
@@ -63538,6 +63542,7 @@ var DOCUMENTED_CODES = /* @__PURE__ */ new Set([
   "bad_request",
   "too_many_files",
   "file_too_large",
+  "storage_full",
   "file_type",
   "archive_rejected",
   "invalid_loaders",
@@ -63550,10 +63555,20 @@ var DOCUMENTED_CODES = /* @__PURE__ */ new Set([
   "version_exists",
   "session_closed",
   "rate_limited",
+  "github_unavailable",
   "unavailable"
 ]);
 var MissingPermissionError = class extends Error {
 };
+async function readConfig() {
+  const root = process.env.GITHUB_WORKSPACE || process.cwd();
+  try {
+    return await (0, import_promises3.readFile)((0, import_node_path2.join)(root, "allminecraft.json"), "utf8");
+  } catch (error2) {
+    if (error2.code === "ENOENT") return void 0;
+    throw error2;
+  }
+}
 async function run() {
   try {
     const inputs = readInputs();
@@ -63574,6 +63589,7 @@ async function run() {
       subjects: files.map((file) => ({ name: file.name, digest: { sha256: file.sha256 } })),
       token: inputs.githubToken
     });
+    const config = await readConfig();
     const api = createApiClient({ apiUrl: inputs.apiUrl, getToken });
     const session = await api.start({
       postId: inputs.postId,
@@ -63589,6 +63605,7 @@ async function run() {
         sha256: file.sha256,
         primary: inputs.primary ? file.name === inputs.primary : index === 0
       })),
+      ...config !== void 0 ? { config } : {},
       attestation: bundle
     });
     for (const upload of session.uploads) {
@@ -63617,6 +63634,7 @@ async function run() {
 if (!process.env.VITEST) void run();
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  DOCUMENTED_CODES,
   run
 });
 /*! Bundled license information:

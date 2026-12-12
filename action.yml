@@ -9,7 +9,7 @@ inputs:
     description: The numeric id of your post on allminecraft.
     required: true
   files:
-    description: Glob of the files to publish (1 to 3 matches). Use several lines to exclude files, for example a line starting with ! for build/libs/*-sources.jar.
+    description: Glob of the files to publish (1 to 30 matches). Use several lines to exclude files, for example a line starting with ! for build/libs/*-sources.jar.
     required: true
   primary:
     description: File name of the primary file. Defaults to the match with the shortest file name.
@@ -30,7 +30,7 @@ inputs:
     description: Comma-separated loaders, for example "fabric,forge".
     required: false
   game-versions:
-    description: Comma-separated Minecraft versions, for example "1.21.1,1.21.4".
+    description: Comma-separated Minecraft versions, for example "1.21.1,1.21.4". Used only for files whose versions are not found in allminecraft.json, the file itself or its name.
     required: false
   api-url:
     description: The allminecraft site to publish to. Change it only to publish to staging.
